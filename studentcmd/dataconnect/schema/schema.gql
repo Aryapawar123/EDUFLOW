@@ -1,0 +1,74 @@
+type User @table {
+  authId: String!
+  role: String!
+  email: String!
+  createdAt: Timestamp!
+  firstName: String
+  lastName: String
+  department: String
+  studentId: String
+}
+
+type Student @table {
+  user: User!
+  enrollmentStatus: String!
+  onboardingProgress: String!
+  createdAt: Timestamp!
+  programOfStudy: String
+  admissionDate: Date
+  expectedStartDate: Date
+}
+
+type OnboardingTask @table {
+  name: String!
+  description: String!
+  taskType: String!
+  dueDate: Timestamp!
+  createdAt: Timestamp!
+  isMandatory: Boolean
+  assignedToRole: String
+}
+
+type StudentTask @table {
+  student: Student!
+  onboardingTask: OnboardingTask!
+  status: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  submissionDate: Timestamp
+  approvalDate: Timestamp
+  feedback: String
+}
+
+type Document @table {
+  student: Student!
+  onboardingTask: OnboardingTask
+  fileName: String!
+  fileUrl: String!
+  documentType: String!
+  uploadDate: Timestamp!
+  status: String!
+  reviewDate: Timestamp
+  reviewerId: User
+  notes: String
+}
+
+type OnboardingWorkflow @table {
+  name: String!
+  description: String!
+  targetStudentType: String!
+  createdAt: Timestamp!
+  isActive: Boolean
+}
+
+type Event @table {
+  name: String!
+  description: String!
+  eventType: String!
+  eventDate: Timestamp!
+  location: String!
+  createdAt: Timestamp!
+  isMandatory: Boolean
+  registrationLink: String
+  capacity: Int
+}
