@@ -1,6 +1,0 @@
-
-{
-  "name": "StudentCmd Onboarding Command Center",
-  "description": "An AI-powered digital gateway for university onboarding, featuring real-time compliance tracking, automated document verification, and intelligent student support.",
-  "requestFramePermissions": ["microphone"]
-}
